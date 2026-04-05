@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import images from "./data";
+import ImageCard from "./component/card";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <div className="container">
+        <h1 className="title">Image Gallery</h1>
+
+        <div className="grid">
+          {images.map((img) => (
+            <ImageCard
+              key={img.id}
+              url={img.url}
+              title={img.title}
+              description={img.description}
+            />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 
